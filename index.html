@@ -284,3 +284,5 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch((
 function shareLoc(t){window._sl=t;modal(`<h2>Ubicación recibida</h2><div class="h">${esc(t)}</div><p style="font-size:14px">¿A qué pedido la agrego?</p>`+pend().map(o=>`<button class="b sec" onclick="applyLoc(${o.id})">#${esc(o.num)} · ${esc(o.cli)}</button>`).join('')+cancel)}
 
 async function applyLoc(id){const o=S.orders.find(x=>x.id==id);o.loc=window._sl.trim();await put('orders',o);history.replaceState(null,'','./');modal();render()}
+  addEventListener('load',()=>setTimeout(()=>{const q=new URLSearchParams(location.search),t=((q.get('text')||'')+' '+(q.get('url')||'')).trim();if(t)shareLoc(t)},900));
+</script></body></html>
